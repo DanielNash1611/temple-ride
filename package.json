@@ -9,13 +9,15 @@
     "dev": "node --watch server.js",
     "dev:temple-week": "node scripts/temple-week.js",
     "test": "node --test",
-    "check": "node --check server.js && node --check lib/store.js && node --check lib/blob-backend.js && node --check lib/week-store.js && node --check lib/production-events.js && node --check scripts/import-production-event.js && node --check scripts/temple-week.js && node --check public/app.js && node --check public/week/app.js"
+    "check": "node --check lib/member-auth.js && node --check public/member-auth.js && node --check server.js && node --check lib/store.js && node --check lib/blob-backend.js && node --check lib/week-store.js && node --check lib/production-events.js && node --check scripts/import-production-event.js && node --check scripts/temple-week.js && node --check public/app.js && node --check public/week/app.js"
   },
   "engines": {
     "node": ">=22.24.0 <23 || >=24.24.0 <25"
   },
   "dependencies": {
-    "@vercel/blob": "^2.6.1"
+    "@vercel/blob": "^2.6.1",
+    "iron-session": "^8.0.4",
+    "openid-client": "^6.9.1"
   },
   "overrides": {
     "@vercel/cli-config": {

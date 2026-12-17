@@ -7,16 +7,17 @@
   <meta name="description" content="Share your plans, rides, and company during temple week." />
   <title>Temple Week · Temple Ride</title>
   <link rel="icon" href="/assets/temple-ride-mark.png" />
-  <link rel="stylesheet" href="/styles.css?v=20260820-temple" />
+  <link rel="stylesheet" href="/styles.css?v=20261216-account" />
   <link rel="stylesheet" href="/week/styles.css?v=8" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
     <a class="brand" href="#week"><span class="brand-mark"><img src="/assets/temple-ride-mark.png" alt="" width="46" height="46" /></span>Temple Ride</a>
-    <a class="text-button admin-link" href="#admin">Admin</a>
+    <div class="header-actions"><button class="text-button" id="member-account" type="button" hidden>Sign in</button><a class="text-button admin-link" href="#admin">Admin</a></div>
   </header>
   <main id="main-content" tabindex="-1">
+    <p id="member-account-status" role="status" hidden></p>
     <p id="status" class="week-status" role="status" aria-live="polite" hidden></p>
     <aside id="preview-banner" class="preview-banner" hidden><strong>Organizer preview</strong><p>Explore the member view. Signups are disabled here.</p><a class="text-button" href="/#admin">Return to Admin</a></aside>
     <div id="view"><p class="lead">Loading temple week…</p></div>
@@ -33,6 +34,16 @@
     <p class="privacy-note">Everyone with access can see names, transportation, and company requests. Members of this trusted group can edit or remove entries without identity verification.</p>
     <button class="primary-button" data-close type="button">Got it</button>
   </dialog>
-  <script type="module" src="/week/app.js?v=10"></script>
+  <script type="module" src="/week/app.js?v=11"></script>
+  <dialog id="member-account-dialog" aria-labelledby="member-account-heading" aria-describedby="member-account-description">
+    <h2 id="member-account-heading">Temple Ride account</h2>
+    <p id="member-account-description"></p>
+    <p id="member-account-error" role="status"></p>
+    <form id="member-account-start" action="/api/member-auth/start" method="post">
+      <button class="primary-button" type="submit">Sign in with Google</button>
+    </form>
+    <button class="secondary-button" id="member-account-end" type="button" hidden>Sign out</button>
+    <button class="text-button" id="member-account-close" type="button" autofocus>Continue as guest</button>
+  </dialog>
 </body>
 </html>

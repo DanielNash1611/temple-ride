@@ -1,3 +1,4 @@
+import { memberName } from './member-auth.js';
 const elements = {
   memberView: document.querySelector('#member-view'),
   adminLoginView: document.querySelector('#admin-login-view'),
@@ -431,6 +432,8 @@ function showView(viewName) {
 
 function openDriverPanel() {
   elements.driverPanel.hidden = false;
+  const name = document.querySelector('#driver-name');
+  if (!name.value) name.value = memberName();
   elements.driveButton.setAttribute('aria-expanded', 'true');
   requestAnimationFrame(() => document.querySelector('#driver-name').focus());
   elements.driverPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -445,6 +448,7 @@ function openRiderDialog(driverId = '', driverName = '', { anyCar = false, trigg
   const isCarSeat = Boolean(driverId);
   riderDialogAnchor = trigger;
   document.querySelector('#rider-form').reset();
+  document.querySelector('#rider-name').value = memberName();
   elements.selectedDriverId.value = driverId;
   elements.riderAssignmentMode.value = anyCar ? 'any' : '';
   elements.riderDialogLabel.textContent = anyCar ? 'Any open seat' : isCarSeat ? 'Open seat' : 'Rider list';
