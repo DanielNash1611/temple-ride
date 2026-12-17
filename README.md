@@ -86,3 +86,36 @@ The local experiment also supports **My time is flexible**: select a day and a r
 Flexible cars now accept intended-seat requests: pending and accepted riders hold capacity and narrow the car's possible sessions to times everyone can attend. The driver accepts/declines riders, then picks one compatible final time for the whole car. Fixed-session requests also await driver acceptance in the experiment. Typed driver names record a trusted-group decision; they do not authenticate the driver. PRD §14.7 supersedes the earlier unconnected-availability behavior above.
 
 The primary entry is now **choose day(s) → select exact sessions → offer/request a ride** (PRD §14.8). Multiple selections, including gaps and different days, mean alternatives for one visit. Afternoon/evening shortcuts only select posted starts. Existing cars are under the initially closed browsing disclosure; fresh loads have no selected days or expanded sessions.
+
+### Optional member sign-in (Google)
+
+Guest use remains the default. Sign-in only supplies an editable suggested name on new
+ride forms. It does not save rides to an account, claim older entries, hide or lock the
+shared roster, or grant organizer permissions. This is a narrow post-pilot addition to
+the account-light flow in PRD §§6.1 and 7.2; §§7.4–7.5, 8–9, 12 and 15 still govern roster
+privacy, administrator actions, acceptance checks and hosted data. No data migration.
+
+To enable it, configure a Google OAuth **Web application** client with the exact
+authorized redirect URI `https://templeride.danielnash.co/api/member-auth/callback`.
+Use a separate client with an exact callback on localhost or an access-protected test
+origin, with synthetic roster data, for the first real sign-in. [Google exempts basic
+OpenID scopes from Testing-mode test-user and authorization-expiry limits](https://support.google.com/cloud/answer/15549945?hl=en),
+so do not rely on the Testing label to restrict who can try the feature. That exception
+does not change this app's seven-day browser session.
+Set these environment variables and redeploy the selected environment:
+
+| Variable | Purpose |
+| --- | --- |
+| `TEMPLE_LOGIN_ORIGIN` | Exact canonical origin (e.g. `https://templeride.danielnash.co`, no trailing slash) |
+| `TEMPLE_GOOGLE_CLIENT_ID` | OAuth Web application client ID |
+| `TEMPLE_GOOGLE_CLIENT_SECRET` | OAuth Web application client secret, server-only |
+| `TEMPLE_LOGIN_SESSION_SECRET` | Independent high-entropy server-only secret (e.g. `openssl rand -hex 32`) |
+
+Unconfigured deployments and other aliases remain guest-only. A provider outage never
+blocks guest rides. The hosted callback must be tested with an authorized test account
+before the feature is enabled for members. The OpenID request asks for `openid profile`;
+only the suggested name is retained, in a seven-day encrypted browser session cookie.
+No Google tokens, email, profile ID or name are added to the roster or analytics by
+signing in; submitting a form still posts the name visible in that form. Signing out
+clears this app's session, not the Google account or a posted ride. Clear the feature's
+configuration and redeploy to disable it without changing any roster data.

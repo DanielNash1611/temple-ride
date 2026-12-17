@@ -6,6 +6,7 @@ import { BlobStateBackend } from "./lib/blob-backend.js";
 import { CarpoolStore, StoreError } from "./lib/store.js";
 import { WeekStore, publishedRoster, eventSummary } from "./lib/week-store.js";
 
+import { memberAuthFromEnv } from "./lib/member-auth.js";
 import { ProductionEventBackend, productionBlobs } from "./lib/production-events.js";
 
 const ROOT_DIR = fileURLToPath(new URL(".", import.meta.url));
@@ -85,6 +86,7 @@ async function serveStatic(requestPath, response) {
 
 export function createAppHandler({
   experiment = false,
+  memberAuth = memberAuthFromEnv(),
   hostedBackend,
   dataFile = experiment ? join(ROOT_DIR, "data", "temple-week-experiment.json") : process.env.TEMPLE_CARPOOL_DATA_FILE || DEFAULT_DATA_FILE,
   adminPin = process.env.TEMPLE_CARPOOL_ADMIN_PIN || "2468",
@@ -101,6 +103,10 @@ export function createAppHandler({
     try {
       const url = new URL(request.url, "http://localhost");
       const segments = url.pathname.split("/").filter(Boolean);
+      if (segments.length === 3 && segments[0] === 'api' && segments[1] === 'member-auth') {
+        if (!memberAuth) return sendJson(response, 404, { error: 'Optional sign-in is not available.' });
+        return await memberAuth(request, response, url);
+      }
 
       if (request.method === "GET" && url.pathname === "/api/state") {
         const state = await store.read();

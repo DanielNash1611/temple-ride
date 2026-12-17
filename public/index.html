@@ -8,7 +8,7 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/assets/temple-ride-mark.png" type="image/png" />
     <link rel="preload" href="/assets/los-angeles-temple-approach.jpg" as="image" fetchpriority="high" />
-    <link rel="stylesheet" href="/styles.css?v=20260820-temple" />
+    <link rel="stylesheet" href="/styles.css?v=20261216-account" />
     <title>Temple Ride</title>
   </head>
   <body>
@@ -21,10 +21,11 @@
         </span>
         <span>Temple Ride</span>
       </button>
-      <button class="text-button" id="admin-button" type="button">Admin</button>
+      <div class="header-actions"><button class="text-button" id="member-account" type="button" hidden>Sign in</button><button class="text-button" id="admin-button" type="button">Admin</button></div>
     </header>
 
     <main id="main-content" tabindex="-1">
+    <p id="member-account-status" role="status" hidden></p>
       <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
       <section id="member-view" class="view" aria-label="Current temple trip">
@@ -318,6 +319,16 @@
       <p id="analytics-privacy" hidden></p>
     </footer>
 
-    <script type="module" src="/app.js?v=20260820"></script>
-  </body>
+    <script type="module" src="/app.js?v=20261216-account"></script>
+    <dialog id="member-account-dialog" aria-labelledby="member-account-heading" aria-describedby="member-account-description">
+    <h2 id="member-account-heading">Temple Ride account</h2>
+    <p id="member-account-description"></p>
+    <p id="member-account-error" role="status"></p>
+    <form id="member-account-start" action="/api/member-auth/start" method="post">
+      <button class="primary-button" type="submit">Sign in with Google</button>
+    </form>
+    <button class="secondary-button" id="member-account-end" type="button" hidden>Sign out</button>
+    <button class="text-button" id="member-account-close" type="button" autofocus>Continue as guest</button>
+  </dialog>
+</body>
 </html>

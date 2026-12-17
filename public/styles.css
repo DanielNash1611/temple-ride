@@ -962,3 +962,11 @@ footer { width: min(100% - 2rem, 760px); margin: 2rem auto 0; padding: 1.5rem 0 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+.header-actions { display: flex; align-items: center; gap: .4rem 1rem; flex-wrap: wrap; justify-content: flex-end; }
+.header-actions [hidden] { display: none; }
+#member-account-dialog { max-width: min(26rem, calc(100% - 2rem)); }
+#member-account-dialog h2 { margin-top: 0; }
+#member-account-close { display: block; margin-top: .75rem; }
+#member-account-error:empty { display: none; }
+#member-account-status { margin: .75rem 0; }
