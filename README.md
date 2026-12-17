@@ -97,8 +97,11 @@ privacy, administrator actions, acceptance checks and hosted data. No data migra
 
 To enable it, configure a Google OAuth **Web application** client with the exact
 authorized redirect URI `https://templeride.danielnash.co/api/member-auth/callback`.
-If Google OAuth is in Testing mode, only configured test users can use sign-in.
-Use a separate client or separately approved callback for a stable test origin.
+Use a separate client with an exact callback on localhost or an access-protected test
+origin, with synthetic roster data, for the first real sign-in. [Google exempts basic
+OpenID scopes from Testing-mode test-user and authorization-expiry limits](https://support.google.com/cloud/answer/15549945?hl=en),
+so do not rely on the Testing label to restrict who can try the feature. That exception
+does not change this app's seven-day browser session.
 Set these environment variables and redeploy the selected environment:
 
 | Variable | Purpose |
